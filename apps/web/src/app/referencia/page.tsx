@@ -1,6 +1,5 @@
 import { ArrowClockwise, Plus, Trash } from '@phosphor-icons/react/dist/ssr';
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
 import { Alerta } from '@/components/ui/Alerta';
 import { AlternarTema } from '@/components/ui/AlternarTema';
@@ -15,6 +14,7 @@ import { LinhaTotal, Tabela, Td, Th } from '@/components/ui/Tabela';
 import { ZonaEnvio } from '@/components/ui/ZonaEnvio';
 import type { EstadoDocumento } from '@/lib/estados';
 import { cnpj, dataCurta, nomeCompetencia, valor } from '@/lib/formato';
+import { temaDoCookie } from '@/lib/tema-servidor';
 import { AbasDemo } from './AbasDemo';
 import { COMPETENCIA, DOCUMENTOS_CLIENTE, MAPA, RECEBIDOS } from './exemplos';
 import s from './referencia.module.css';
@@ -73,7 +73,7 @@ function Secao({ id, titulo, descricao, children }: { id: string; titulo: string
 }
 
 export default async function Referencia() {
-  const tema = (await cookies()).get('tema')?.value === 'escuro' ? 'escuro' : 'claro';
+  const tema = await temaDoCookie();
   const total = RECEBIDOS.reduce((t, r) => t + r.valor, 0);
   const enviados = DOCUMENTOS_CLIENTE.filter((d) => d.estado === 'conferido' || d.estado === 'aguardando').length;
 

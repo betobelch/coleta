@@ -8,12 +8,17 @@ import '@fontsource/newsreader/latin-500.css';
 import '@/styles/tokens.css';
 import '@/styles/base.css';
 import type { Metadata, Viewport } from 'next';
-import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
+import { FaixaDemo } from '@/components/FaixaDemo';
+import { temaDoCookie } from '@/lib/tema-servidor';
+
+// Versão estática para o portfólio (npm run exportar:demo): faixa de demonstração e fora dos buscadores.
+const estatico = process.env.COLETA_ESTATICO === '1';
 
 export const metadata: Metadata = {
   title: { default: 'Coleta', template: '%s · Coleta' },
   description: 'Documentos mensais dos clientes do escritório de contabilidade, pedidos, recebidos e organizados.',
+  ...(estatico ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -24,10 +29,13 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const tema = (await cookies()).get('tema')?.value === 'escuro' ? 'escuro' : 'claro';
+  const tema = await temaDoCookie();
   return (
     <html lang="pt-BR" data-tema={tema}>
-      <body>{children}</body>
+      <body>
+        {estatico && <FaixaDemo voltar={process.env.COLETA_VOLTAR ?? '/#cases'} />}
+        {children}
+      </body>
     </html>
   );
 }

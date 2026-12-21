@@ -8,11 +8,22 @@ const cabecalhosSeguranca = [
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
 ];
 
-const config: NextConfig = {
-  poweredByHeader: false,
-  async headers() {
-    return [{ source: '/:path*', headers: cabecalhosSeguranca }];
-  },
-};
+// COLETA_ESTATICO=1 gera uma versão só de arquivos (pasta out/) para a demonstração no portfólio,
+// servida em COLETA_BASE (ex.: /demos/coleta). Ali os cabeçalhos vêm do servidor do site.
+const estatico = process.env.COLETA_ESTATICO === '1';
+
+const config: NextConfig = estatico
+  ? {
+      output: 'export',
+      basePath: process.env.COLETA_BASE ?? '',
+      trailingSlash: true,
+      poweredByHeader: false,
+    }
+  : {
+      poweredByHeader: false,
+      async headers() {
+        return [{ source: '/:path*', headers: cabecalhosSeguranca }];
+      },
+    };
 
 export default config;

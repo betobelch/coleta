@@ -1,0 +1,23 @@
+.faixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-4);
+  padding: var(--esp-2) var(--esp-4);
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  font-size: var(--texto-sm);
+}
+
+.faixa a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: var(--cor-papel);
+  font-weight: var(--peso-forte);
+}
+
+.faixa a:focus-visible {
+  outline-color: var(--cor-papel);
+}

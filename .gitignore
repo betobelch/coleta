@@ -9,3 +9,4 @@ coverage/
 next-env.d.ts
 # Capturas geradas pelos roteiros de ponta a ponta (as do README vão em docs/ com outro nome)
 docs/capturas/
+apps/web/out/

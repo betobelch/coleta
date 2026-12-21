@@ -17,7 +17,8 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e:etapa1": "node scripts/e2e/etapa1.mjs"
+    "e2e:etapa1": "node scripts/e2e/etapa1.mjs",
+    "exportar:demo": "node scripts/exportar-demo.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",
