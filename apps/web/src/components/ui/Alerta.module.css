@@ -1,0 +1,55 @@
+/* Alerta: faixa à esquerda na tinta do tipo, fundo quase transparente, sem sombra. */
+.alerta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--esp-3);
+  align-items: start;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--tinta);
+  border-left-width: 3px;
+  border-radius: var(--raio-1);
+  background: var(--fundo);
+  color: var(--cor-tinta);
+}
+
+.icone {
+  margin-top: 2px;
+  color: var(--texto);
+}
+
+.titulo {
+  font-weight: var(--peso-forte);
+}
+
+.texto {
+  color: var(--cor-tinta);
+}
+
+.titulo + .texto {
+  margin-top: 2px;
+}
+
+.acao {
+  align-self: center;
+}
+
+.info {
+  --tinta: var(--cor-a-receber-tinta);
+  --texto: var(--cor-tinta-2);
+  --fundo: var(--cor-superficie);
+}
+.sucesso {
+  --tinta: var(--cor-conferido-tinta);
+  --texto: var(--cor-conferido-texto);
+  --fundo: var(--cor-conferido-fundo);
+}
+.atencao {
+  --tinta: var(--cor-aguardando-tinta);
+  --texto: var(--cor-aguardando-texto);
+  --fundo: var(--cor-aguardando-fundo);
+}
+.erro {
+  --tinta: var(--cor-atrasado-tinta);
+  --texto: var(--cor-atrasado-texto);
+  --fundo: var(--cor-atrasado-fundo);
+}

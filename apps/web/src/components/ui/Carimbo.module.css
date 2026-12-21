@@ -1,0 +1,54 @@
+/* Carimbo de situação: caixa alta espaçada, borda fina na tinta do estado. Reto, sem rotação. */
+.carimbo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  padding: 2px var(--esp-2);
+  border: 1px solid var(--tinta);
+  border-radius: var(--raio-1);
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-numero);
+  font-size: 0.6875rem; /* 11 px */
+  font-weight: var(--peso-forte);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--curva),
+    background-color var(--dur) var(--curva),
+    border-color var(--dur) var(--curva);
+}
+
+.grande {
+  padding: var(--esp-1) var(--esp-3);
+  font-size: var(--texto-xs);
+}
+
+.a-receber {
+  --tinta: var(--cor-a-receber-tinta);
+  --texto: var(--cor-a-receber-texto);
+  --fundo: var(--cor-a-receber-fundo);
+  border-style: dashed;
+}
+.aguardando {
+  --tinta: var(--cor-aguardando-tinta);
+  --texto: var(--cor-aguardando-texto);
+  --fundo: var(--cor-aguardando-fundo);
+}
+.conferido {
+  --tinta: var(--cor-conferido-tinta);
+  --texto: var(--cor-conferido-texto);
+  --fundo: var(--cor-conferido-fundo);
+}
+.atrasado {
+  --tinta: var(--cor-atrasado-tinta);
+  --texto: var(--cor-atrasado-texto);
+  --fundo: var(--cor-atrasado-fundo);
+}
+.sem-movimento {
+  --tinta: var(--cor-sem-movimento-tinta);
+  --texto: var(--cor-sem-movimento-texto);
+  --fundo: var(--cor-sem-movimento-fundo);
+}

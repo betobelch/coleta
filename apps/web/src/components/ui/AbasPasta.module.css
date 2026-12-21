@@ -1,0 +1,62 @@
+/* Abas de pasta: encostadas no topo da folha de conteúdo. A ativa "abre" a folha. */
+.lista {
+  display: flex;
+  gap: var(--esp-1);
+  padding: 0 var(--esp-2);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.aba {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--esp-2);
+  flex: none;
+  padding: var(--esp-2) var(--esp-4);
+  border: 1px solid var(--cor-linha);
+  border-bottom: none;
+  border-radius: var(--raio-2) var(--raio-2) 0 0;
+  background: var(--cor-superficie-2);
+  color: var(--cor-tinta-2);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    color var(--dur-rapida) var(--curva);
+}
+
+.aba:hover {
+  color: var(--cor-tinta);
+}
+
+.aba[aria-selected='true'],
+.aba[aria-current='page'] {
+  background: var(--cor-superficie);
+  color: var(--cor-tinta);
+  /* cobre a linha do topo da folha: a aba e a folha viram uma peça só */
+  margin-bottom: -1px;
+  padding-bottom: calc(var(--esp-2) + 1px);
+  z-index: 1;
+}
+
+.aba:focus-visible {
+  outline-offset: -3px;
+}
+
+.detalhe {
+  font-family: var(--fonte-numero);
+  font-size: var(--texto-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta-3);
+}
+
+.folha {
+  position: relative;
+  background: var(--cor-superficie);
+  border: var(--linha-fina);
+  border-radius: 0 var(--raio-2) var(--raio-2) var(--raio-2);
+  padding: var(--esp-5);
+}

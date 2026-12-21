@@ -1,0 +1,31 @@
+.progresso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.frase {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+  color: var(--cor-tinta);
+}
+
+/* Uma marca por documento, como as casas de uma ficha */
+.marcas {
+  display: flex;
+  gap: 3px;
+}
+
+.marca {
+  flex: 1;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-linha);
+  transition: background-color var(--dur) var(--curva);
+}
+
+.feita {
+  background: var(--cor-conferido-cheio);
+  border-color: var(--cor-conferido-cheio);
+}

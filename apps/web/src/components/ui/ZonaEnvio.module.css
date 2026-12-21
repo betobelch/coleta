@@ -1,0 +1,75 @@
+/* Zona de envio: folha com borda tracejada. Arrastar vários arquivos ou escolher; no celular, câmera. */
+.zona {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border: 1px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-2);
+  background: var(--cor-superficie);
+  transition:
+    background-color var(--dur-rapida) var(--curva),
+    border-color var(--dur-rapida) var(--curva);
+}
+
+.arrastando {
+  border-style: solid;
+  border-color: var(--cor-acao);
+  background: var(--cor-conferido-fundo);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
+}
+
+.dica {
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-2);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.arquivos {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--linha-fina);
+}
+
+.arquivo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-2) 0;
+  border-bottom: var(--linha-fina);
+  font-family: var(--fonte-numero);
+  font-size: var(--texto-sm);
+  font-variant-numeric: tabular-nums;
+  animation: entrar var(--dur) var(--curva);
+}
+
+.nomeArquivo {
+  overflow-wrap: anywhere;
+}
+
+.tamanho {
+  flex: none;
+  color: var(--cor-tinta-3);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}

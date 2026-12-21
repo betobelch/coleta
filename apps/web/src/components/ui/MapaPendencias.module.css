@@ -1,0 +1,117 @@
+/* Mapa de pendências: uma linha por cliente, uma célula por documento pedido. */
+.mapa {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.th {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: 1px solid var(--cor-tinta-2);
+  text-align: left;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--cor-tinta-2);
+  white-space: nowrap;
+}
+
+.td {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: var(--linha-fina);
+  vertical-align: middle;
+}
+
+/* Cabeçalho de linha (nome do cliente): o navegador centraliza <th> por padrão */
+.mapa tbody th {
+  text-align: left;
+  font-weight: var(--peso-normal);
+}
+
+.mapa tbody tr:hover .td {
+  background: var(--cor-superficie-2);
+}
+
+.cliente {
+  font-weight: var(--peso-medio);
+  color: var(--cor-tinta);
+}
+
+.responsavel {
+  display: block;
+  font-size: var(--texto-xs);
+  color: var(--cor-tinta-3);
+}
+
+.numero {
+  text-align: right;
+  font-family: var(--fonte-numero);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.celulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.celula {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--raio-1);
+  border: 1px solid transparent;
+  transition: background-color var(--dur) var(--curva);
+}
+
+.a_receber {
+  border: 1px dashed var(--cor-a-receber-tinta);
+}
+.aguardando {
+  background: var(--cor-aguardando-cheio);
+}
+.conferido {
+  background: var(--cor-conferido-cheio);
+}
+.atrasado {
+  background: var(--cor-atrasado-cheio);
+}
+/* Devolvido: contorno grosso vermelho com miolo claro, para diferenciar de atrasado */
+.devolvido {
+  border: 3px solid var(--cor-atrasado-cheio);
+  background: var(--cor-atrasado-fundo);
+}
+.sem_movimento {
+  border: 1px solid var(--cor-sem-movimento-tinta);
+  background: var(--cor-sem-movimento-fundo);
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-5);
+  margin: var(--esp-4) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-2);
+}
+
+.itemLegenda {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.contagem {
+  font-family: var(--fonte-numero);
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-tinta);
+}
+
+.rolagem {
+  overflow-x: auto;
+}

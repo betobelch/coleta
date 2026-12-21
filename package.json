@@ -1,0 +1,31 @@
+{
+  "name": "coleta",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev -w @coleta/web",
+    "build": "npm run build -w @coleta/web",
+    "start": "npm run start -w @coleta/web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e:etapa1": "node scripts/e2e/etapa1.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

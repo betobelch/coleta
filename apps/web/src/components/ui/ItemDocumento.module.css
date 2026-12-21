@@ -1,0 +1,90 @@
+/* Item da lista de conferência da área do cliente: pensado primeiro para celular. */
+.item {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: var(--esp-4) 0;
+  border-bottom: var(--linha-fina);
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+.nome {
+  font-size: var(--texto-md);
+  font-weight: var(--peso-forte);
+  color: var(--cor-tinta);
+}
+
+.obrigatorio {
+  font-weight: var(--peso-normal);
+  color: var(--cor-tinta-3);
+  font-size: var(--texto-sm);
+}
+
+.descricao {
+  margin-top: 2px;
+  font-size: var(--texto-base);
+  color: var(--cor-tinta-2);
+}
+
+.prazo {
+  margin-top: var(--esp-1);
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-2);
+}
+
+.prazoVencido {
+  color: var(--cor-atrasado-texto);
+  font-weight: var(--peso-medio);
+}
+
+.arquivo {
+  font-family: var(--fonte-numero);
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+.motivo {
+  padding: var(--esp-2) var(--esp-3);
+  border-left: 3px solid var(--cor-atrasado-tinta);
+  background: var(--cor-atrasado-fundo);
+  font-size: var(--texto-base);
+  color: var(--cor-tinta);
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.semMovimento {
+  align-self: flex-start;
+  padding: var(--esp-1) 0;
+  background: none;
+  border: none;
+  color: var(--cor-acao);
+  font-size: var(--texto-base);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+@container (min-width: 520px) {
+  .acoes {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--esp-4);
+  }
+
+  .acoes .botaoEnvio {
+    width: auto;
+  }
+}

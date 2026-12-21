@@ -1,0 +1,66 @@
+/* Tabela livro-razão: réguas finas horizontais, cabeçalho em versalete, números à direita. */
+.rolagem {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--texto-base);
+}
+
+.legenda {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: var(--esp-2);
+  font-size: var(--texto-sm);
+  color: var(--cor-tinta-3);
+}
+
+.th {
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: 1px solid var(--cor-tinta-2);
+  text-align: left;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-medio);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  color: var(--cor-tinta-2);
+  white-space: nowrap;
+}
+
+.td {
+  height: 44px;
+  padding: var(--esp-2) var(--esp-3);
+  border-bottom: var(--linha-fina);
+  vertical-align: middle;
+}
+
+.tabela tbody tr:hover .td {
+  background: var(--cor-superficie-2);
+}
+
+.numero {
+  text-align: right;
+  font-family: var(--fonte-numero);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Nome de arquivo: mono e sem quebrar no hífen da competência */
+.arquivo {
+  font-family: var(--fonte-numero);
+  font-size: var(--texto-sm);
+  white-space: nowrap;
+}
+
+.secundario {
+  color: var(--cor-tinta-2);
+}
+
+/* Linha de total: régua dupla, como no fechamento do livro */
+.total .td {
+  border-top: 3px double var(--cor-tinta-2);
+  border-bottom: none;
+  font-weight: var(--peso-forte);
+}
