@@ -9,6 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-149ECA?style=flat-square&logo=react&logoColor=white)
 ![WCAG AA](https://img.shields.io/badge/contrast-WCAG%20AA-2EA043?style=flat-square)
+[![CI](https://github.com/betobelch/coleta/actions/workflows/ci.yml/badge.svg)](https://github.com/betobelch/coleta/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 [🇧🇷 Português](README.md) · 🇺🇸 English
@@ -50,7 +51,7 @@ stamps, instead of a generic SaaS dashboard.
 | 6 | Email and WhatsApp reminders on a configurable schedule | — |
 | 7 | OCR, AI classification and flagging of suspicious documents | — |
 | 8 | Plans, billing, free trial and admin panel | — |
-| 9 | Landing page, demo mode, CI, Docker, deploy and final README | — |
+| 9 | Landing page, demo mode, Docker, deploy and final README | — |
 
 ![Client area on a phone: the sentence "3 of 4 November documents left", the document list with stamps, the reason a file was returned, large upload buttons and the same screen in dark mode](docs/area-do-cliente.webp)
 
@@ -78,6 +79,7 @@ Measured at stage 1:
 
 - **77 unit tests**, including a contrast check of **36 text and background pairs in each theme** (AA: 4.5:1 for text, 3:1 for field borders and map cells).
 - **22 checks in a real browser** at 1280, 768 and 375 px, in light and dark themes: no WCAG A/AA violations in axe, no console errors, no horizontal scrolling, tabs that work with the arrow keys and a working theme switch.
+- **On every push, GitHub repeats these checks**, along with lint, types and the static version build.
 
 ## Running locally
 

@@ -9,6 +9,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-149ECA?style=flat-square&logo=react&logoColor=white)
 ![WCAG AA](https://img.shields.io/badge/contraste-WCAG%20AA-2EA043?style=flat-square)
+[![CI](https://github.com/betobelch/coleta/actions/workflows/ci.yml/badge.svg)](https://github.com/betobelch/coleta/actions/workflows/ci.yml)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
 
 🇧🇷 Português · [🇺🇸 English](README.en.md)
@@ -50,7 +51,7 @@ de pasta e carimbos de situação, em vez do painel genérico de SaaS.
 | 6 | Lembretes por e-mail e WhatsApp com régua configurável | — |
 | 7 | OCR, classificação com IA e sinalização de documentos suspeitos | — |
 | 8 | Planos, cobrança, teste grátis e painel administrativo | — |
-| 9 | Landing page, modo demonstração, CI, Docker, deploy e README final | — |
+| 9 | Landing page, modo demonstração, Docker, deploy e README final | — |
 
 ![Área do cliente no celular: a frase "Faltam 3 de 4 documentos de novembro", a lista de documentos com carimbos, o motivo de uma devolução, botões grandes de envio e a mesma tela no modo escuro](docs/area-do-cliente.webp)
 
@@ -78,6 +79,7 @@ Medido na etapa 1:
 
 - **77 testes unitários**, entre eles a conferência de contraste de **36 pares de texto e fundo em cada tema** (AA: 4,5:1 para texto, 3:1 para bordas de campo e células do mapa).
 - **22 verificações no navegador** a 1280, 768 e 375 px, no tema claro e no escuro: nenhuma violação WCAG A/AA no axe, nenhum erro no console, nenhuma rolagem horizontal, abas navegáveis pelas setas e troca de tema.
+- **A cada push, o GitHub repete essas verificações**, além de lint, tipos e da geração da versão estática.
 
 ## Como rodar
 
